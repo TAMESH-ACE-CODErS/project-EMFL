@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-tier="basic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMFL</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EMFL — Erster Mond Frères Lumière</div>
+  <nav class="tier-switch">
+    <button data-tier="basic">Basic</button>
+    <button data-tier="advanced">Advanced</button>
+    <button data-tier="expert">Expert</button>
+  </nav>
+  <div class="hardware-pill" id="hardware-pill">OFFICE_CPU</div>
+</header>
+
+<div class="pipeline" id="pipeline">
+  <span>1 Brief</span>
+  <span>2 Script</span>
+  <span>3 Voice</span>
+  <span>4 Storyboard</span>
+  <span>5 Animatic</span>
+  <span>6 Release Gate</span>
+  <span>7 Export</span>
+</div>
+
+<main class="main">
+  <section class="controls" id="controls">
+    <h2>Director's Brief</h2>
+    <label>Topic or Prompt
+      <input id="topic" type="text" placeholder="Describe the film">
+    </label>
+    <label>Language
+      <select id="language">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Hinglish</option>
+        <option>Regional</option>
+      </select>
+    </label>
+    <label>Format
+      <select id="format">
+        <option>16:9</option>
+        <option>9:16</option>
+        <option>Both</option>
+      </select>
+    </label>
+    <label>Style preset
+      <select id="style">
+        <option>premiere_lune_nocturne</option>
+        <option>lumiere_documentary</option>
+        <option>nouvelle_vague_noir</option>
+        <option>minimalist_explainer</option>
+      </select>
+    </label>
+    <button id="btn-animatic" class="btn primary">Generate Animatic Preview</button>
+    <button id="btn-render" class="btn primary">Render Final Film</button>
+  </section>
+
+  <section class="basic-only only-basic" id="basic-preview">
+    <div class="panel">
+      <h2>Video Preview</h2>
+      <div id="video-preview" class="empty">No video yet</div>
+    </div>
+    <div class="panel">
+      <h2>Release Gate</h2>
+      <div id="release-pill" class="pill warn">Awaiting review</div>
+    </div>
+  </section>
+
+  <section class="advanced-only only-advanced" id="advanced-workbench">
+    <div class="adv-col">
+      <h2>Project Bible</h2>
+      <p class="muted">Characters, color palette, lighting, and voice.</p>
+    </div>
+    <div class="adv-col">
+      <h2>Reference Analyzer</h2>
+      <p class="muted">Paste a transcript or add URL metadata.</p>
+    </div>
+    <div class="adv-col">
+      <h2>Audience &amp; Anti-Audience Tags</h2>
+      <p class="muted">Who will love this, and who should not be targeted.</p>
+    </div>
+    <div class="adv-col">
+      <h2>Caption / Watermark Styles</h2>
+      <label>Caption style
+        <select>
+          <option>Cinema</option>
+          <option>Clean</option>
+          <option>Punch</option>
+        </select>
+      </label>
+      <label>Watermark
+        <select>
+          <option>None</option>
+          <option>Corner</option>
+          <option>End card</option>
+        </select>
+      </label>
+    </div>
+    <div class="adv-col scenes">
+      <h2>Scenes</h2>
+      <div class="scene-card" data-shot="scene-1">
+        <span>Scene 1</span>
+        <button class="btn small" data-shot-regenerate="scene-1">Regenerate</button>
+      </div>
+      <div class="scene-card" data-shot="scene-2">
+        <span>Scene 2</span>
+        <button class="btn small" data-shot-regenerate="scene-2">Regenerate</button>
+      </div>
+      <div class="scene-card" data-shot="scene-3">
+        <span>Scene 3</span>
+        <button class="btn small" data-shot-regenerate="scene-3">Regenerate</button>
+      </div>
+    </div>
+    <div class="adv-col preview">
+      <h2>Live Storyboard &amp; Preview</h2>
+      <div id="advanced-preview" class="empty">No storyboard yet</div>
+    </div>
+  </section>
+
+  <section class="expert-only only-expert" id="expert-cockpit">
+    <div class="expert-col left">
+      <h2>Pipeline / Assets / Jobs</h2>
+      <ul id="jobs-list"></ul>
+    </div>
+    <div class="expert-col center">
+      <h2>Storyboard &amp; Shot Grammar</h2>
+      <div id="shot-grammar" class="empty">No storyboard yet</div>
+    </div>
+    <div class="expert-col right">
+      <h2>Inspector / Logs / Provenance Ledger</h2>
+      <ul id="provider-list"></ul>
+      <p class="muted">Cost ceiling: ₹0.00</p>
+      <p class="muted">Keyboard hints: Space play/pause · R regenerate scene · Ctrl+Enter render</p>
+    </div>
+  </section>
+</main>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
