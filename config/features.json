@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "module1_pitch": {
+      "enabled": true,
+      "label": "Pitch Studio",
+      "order": 10
+    },
+    "module2_creation": {
+      "enabled": true,
+      "label": "Creation Studio",
+      "order": 20
+    },
+    "module3_editor": {
+      "enabled": false,
+      "label": "Post-production Editor",
+      "order": 30
+    },
+    "analytics": {
+      "enabled": false,
+      "label": "Analytics",
+      "order": 40
+    }
+  }
+}

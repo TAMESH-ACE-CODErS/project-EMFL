@@ -1,0 +1,38 @@
+{
+  "default": "TEAM_MOCK",
+  "profiles": {
+    "TEAM_MOCK": {
+      "label": "Any laptop - mock mode, zero keys, zero GPU",
+      "providers": {
+        "llm": "mock",
+        "image": "mock",
+        "video": "mock",
+        "tts": "mock",
+        "stt": "mock",
+        "media_assembler": "mock"
+      }
+    },
+    "OFFICE_CPU": {
+      "label": "Office laptop - draft and queue, CPU only",
+      "providers": {
+        "llm": "openrouter_free",
+        "image": "manual",
+        "video": "manual",
+        "tts": "mock",
+        "stt": "mock",
+        "media_assembler": "ffmpeg"
+      }
+    },
+    "STUDIO_4070": {
+      "label": "Home laptop - RTX 4070 8 GB, renders",
+      "providers": {
+        "llm": "openrouter_free",
+        "image": "comfyui",
+        "video": "manual",
+        "tts": "kokoro",
+        "stt": "faster_whisper",
+        "media_assembler": "ffmpeg"
+      }
+    }
+  }
+}

@@ -9,22 +9,24 @@
 <body>
 <header class="topbar">
   <div class="brand">EMFL — Erster Mond Frères Lumière</div>
-  <nav class="tier-switch">
-    <button data-tier="basic">Basic</button>
-    <button data-tier="advanced">Advanced</button>
-    <button data-tier="expert">Expert</button>
+  <nav class="tier-switch" aria-label="Interface mode">
+    <button type="button" data-tier="basic">Basic</button>
+    <button type="button" data-tier="advanced">Advanced</button>
+    <button type="button" data-tier="expert">Expert</button>
   </nav>
   <div class="hardware-pill" id="hardware-pill">OFFICE_CPU</div>
+  <div class="profile-pill" id="profile-pill">OFFICE_CPU</div>
+  <button type="button" id="btn-profile" class="btn small">Switch to Studio</button>
 </header>
 
 <div class="pipeline" id="pipeline">
-  <span>1 Brief</span>
-  <span>2 Script</span>
-  <span>3 Voice</span>
-  <span>4 Storyboard</span>
-  <span>5 Animatic</span>
-  <span>6 Release Gate</span>
-  <span>7 Export</span>
+  <button type="button" class="pipe-step" data-step="Brief">Brief</button>
+  <button type="button" class="pipe-step" data-step="Script">Script</button>
+  <button type="button" class="pipe-step" data-step="Voice">Voice</button>
+  <button type="button" class="pipe-step" data-step="Storyboard">Storyboard</button>
+  <button type="button" class="pipe-step" data-step="Animatic">Animatic</button>
+  <button type="button" class="pipe-step" data-step="Release Gate">Release Gate</button>
+  <button type="button" class="pipe-step" data-step="Export">Export</button>
 </div>
 
 <main class="main">
@@ -50,10 +52,10 @@
     </label>
     <label>Style preset
       <select id="style">
-        <option>premiere_lune_nocturne</option>
-        <option>lumiere_documentary</option>
-        <option>nouvelle_vague_noir</option>
-        <option>minimalist_explainer</option>
+        <option value="premiere_lune_nocturne">Premiere Lune Nocturne</option>
+        <option value="lumiere_documentary">Lumière Documentary</option>
+        <option value="nouvelle_vague_noir">Nouvelle Vague Noir</option>
+        <option value="minimalist_explainer">Minimalist Explainer</option>
       </select>
     </label>
     <button id="btn-animatic" class="btn primary">Generate Animatic Preview</button>
@@ -64,6 +66,7 @@
     <div class="panel">
       <h2>Video Preview</h2>
       <div id="video-preview" class="empty">No video yet</div>
+      <button type="button" id="btn-download" class="btn small">Download</button>
     </div>
     <div class="panel">
       <h2>Release Gate</h2>
@@ -71,68 +74,91 @@
     </div>
   </section>
 
-  <section class="advanced-only only-advanced" id="advanced-workbench">
-    <div class="adv-col">
+  <section class="adv-left">
+    <div class="panel">
       <h2>Project Bible</h2>
       <p class="muted">Characters, color palette, lighting, and voice.</p>
+      <label>Characters
+        <input type="text" placeholder="Comma-separated">
+      </label>
+      <label>Color palette
+        <input type="text" placeholder="Comma-separated">
+      </label>
+      <label>Lighting
+        <input type="text" placeholder="Comma-separated">
+      </label>
+      <label>Voice
+        <input type="text" placeholder="Voice id">
+      </label>
     </div>
-    <div class="adv-col">
+    <div class="panel">
       <h2>Reference Analyzer</h2>
       <p class="muted">Paste a transcript or add URL metadata.</p>
+      <textarea id="ref-transcript" placeholder="Paste transcript"></textarea>
+      <label>URL metadata
+        <input type="text" placeholder="Paste a URL">
+      </label>
     </div>
-    <div class="adv-col">
-      <h2>Audience &amp; Anti-Audience Tags</h2>
-      <p class="muted">Who will love this, and who should not be targeted.</p>
+    <div class="panel">
+      <h2>Audience and Anti-Audience Tags</h2>
+      <input type="text" placeholder="Comma-separated">
     </div>
-    <div class="adv-col">
-      <h2>Caption / Watermark Styles</h2>
+    <div class="panel">
+      <h2>Caption and Watermark Styles</h2>
       <label>Caption style
-        <select>
+        <select id="caption-style">
           <option>Cinema</option>
           <option>Clean</option>
           <option>Punch</option>
         </select>
       </label>
       <label>Watermark
-        <select>
+        <select id="watermark">
           <option>None</option>
           <option>Corner</option>
           <option>End card</option>
         </select>
       </label>
     </div>
-    <div class="adv-col scenes">
+  </section>
+
+  <section class="adv-right">
+    <div class="panel">
+      <h2>Live Storyboard and Preview</h2>
+      <div id="advanced-preview" class="empty">No storyboard yet</div>
+    </div>
+    <div class="panel">
       <h2>Scenes</h2>
       <div class="scene-card" data-shot="scene-1">
         <span>Scene 1</span>
-        <button class="btn small" data-shot-regenerate="scene-1">Regenerate</button>
+        <button type="button" class="btn small" data-shot-regenerate="scene-1">Regenerate</button>
       </div>
       <div class="scene-card" data-shot="scene-2">
         <span>Scene 2</span>
-        <button class="btn small" data-shot-regenerate="scene-2">Regenerate</button>
+        <button type="button" class="btn small" data-shot-regenerate="scene-2">Regenerate</button>
       </div>
       <div class="scene-card" data-shot="scene-3">
         <span>Scene 3</span>
-        <button class="btn small" data-shot-regenerate="scene-3">Regenerate</button>
+        <button type="button" class="btn small" data-shot-regenerate="scene-3">Regenerate</button>
       </div>
-    </div>
-    <div class="adv-col preview">
-      <h2>Live Storyboard &amp; Preview</h2>
-      <div id="advanced-preview" class="empty">No storyboard yet</div>
     </div>
   </section>
 
-  <section class="expert-only only-expert" id="expert-cockpit">
-    <div class="expert-col left">
-      <h2>Pipeline / Assets / Jobs</h2>
+  <section class="exp-left">
+    <div class="panel">
+      <h2>Pipeline, Assets, and Jobs</h2>
       <ul id="jobs-list"></ul>
     </div>
-    <div class="expert-col center">
-      <h2>Storyboard &amp; Shot Grammar</h2>
+  </section>
+  <section class="exp-center">
+    <div class="panel">
+      <h2>Storyboard and Shot Grammar</h2>
       <div id="shot-grammar" class="empty">No storyboard yet</div>
     </div>
-    <div class="expert-col right">
-      <h2>Inspector / Logs / Provenance Ledger</h2>
+  </section>
+  <section class="exp-right">
+    <div class="panel">
+      <h2>Inspector, Logs, and Provenance Ledger</h2>
       <ul id="provider-list"></ul>
       <p class="muted">Cost ceiling: ₹0.00</p>
       <p class="muted">Keyboard hints: Space play/pause · R regenerate scene · Ctrl+Enter render</p>
@@ -140,6 +166,7 @@
   </section>
 </main>
 
+<div id="toast"></div>
 <script src="/app.js" defer></script>
 </body>
 </html>
